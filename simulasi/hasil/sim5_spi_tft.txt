@@ -1,0 +1,43 @@
+﻿[err] Warning: can't find the initialization file spinit.
+******
+** ngspice-46 shared library
+** Creation Date: Apr 14 2026   05:15:29
+******
+Note: No compatibility mode selected!
+Circuit: * sim5: sck spi ke tft ili9341 lewat kabel jumper ~20 cm, 6 mhz dan 24 mhz, ospeedr=01 + 47 ohm
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+Using SPARSE 1.3 as Direct Linear Solver
+Initial Transient Solution
+--------------------------
+Node                                   Voltage
+----                                   -------
+sf6_25                                       0
+af6_25                                       0
+bf6_25                                       0
+sf6_50                                       0
+af6_50                                       0
+bf6_50                                       0
+sf24_25                                      0
+af24_25                                      0
+bf24_25                                      0
+sf24_50                                      0
+af24_50                                      0
+bf24_50                                      0
+vf24_50#branch                               0
+vf24_25#branch                               0
+vf6_50#branch                                0
+vf6_25#branch                                0
+No. of Data Rows : 23329
+vmax_f6_25          =  3.55404e+00 at=  5.10358e-07
+vmin_f6_25          =  -2.54040e-01 at=  4.27024e-07
+high_f6_25          =  8.08807e-08 targ=  5.87232e-07 trig=  5.06351e-07
+vmax_f6_50          =  3.43906e+00 at=  8.44129e-07
+vmin_f6_50          =  -1.39059e-01 at=  7.60795e-07
+high_f6_50          =  8.06056e-08 targ=  5.87460e-07 trig=  5.06854e-07
+vmax_f24_25         =  3.55413e+00 at=  9.27027e-07
+vmin_f24_25         =  -2.54120e-01 at=  6.14536e-07
+high_f24_25         =  1.83740e-08 targ=  1.49727e-07 trig=  1.31353e-07
+vmax_f24_50         =  3.43905e+00 at=  9.27477e-07
+vmin_f24_50         =  -1.39018e-01 at=  6.98280e-07
+high_f24_50         =  1.81052e-08 targ=  1.49959e-07 trig=  1.31854e-07
+

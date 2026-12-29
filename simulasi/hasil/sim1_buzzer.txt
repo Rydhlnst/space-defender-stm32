@@ -1,0 +1,63 @@
+﻿[err] Warning: can't find the initialization file spinit.
+******
+** ngspice-46 shared library
+** Creation Date: Apr 14 2026   05:15:29
+******
+Note: No compatibility mode selected!
+Circuit: * sim1: driver buzzer pasif. pa6 (tim3_ch1) pwm 1 khz 50% -> r2 1k -> bc547b; r3 100k basis->gnd
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+Using SPARSE 1.3 as Direct Linear Solver
+Initial Transient Solution
+--------------------------
+Node                                   Voltage
+----                                   -------
+pwm                                          0
+vbz                                        3.3
+x1.b                               2.48231e-07
+c1                                         3.3
+x1.x                                       3.3
+x1.xd1.3                                   3.3
+x1.xd1.4                               2.65031
+x1.xd1.5                                -156.7
+x1.xd1.6                                   160
+x2.b                               2.48231e-07
+c2                                         3.3
+x2.x                                       3.3
+x2.xd1.3                                   3.3
+x2.xd1.4                               2.65031
+x2.xd1.5                                -156.7
+x2.xd1.6                                   160
+x3.b                               2.48231e-07
+c3                                         3.3
+x3.x                                       3.3
+x3.xd1.3                                   3.3
+x3.xd1.4                               2.65031
+x3.xd1.5                                -156.7
+x3.xd1.6                                   160
+x4.b                               2.48231e-07
+c4                                         3.3
+x4.x                                       3.3
+l.x4.lc#branch                     3.31496e-10
+l.x3.lc#branch                     4.93346e-10
+l.x2.lc#branch                     4.93346e-10
+l.x1.lc#branch                     4.93346e-10
+e.x3.xd1.ev1#branch               -1.61663e-10
+e.x2.xd1.ev1#branch               -1.61663e-10
+e.x1.xd1.ev1#branch               -1.61663e-10
+vbz#branch                        -1.32655e-09
+vpwm#branch                        9.92924e-10
+ Reference value :  2.77573e-03
+No. of Data Rows : 24292
+ib_on               =  2.33670e-03 from=  4.10000e-03 to=  4.40019e-03
+ic_pk_1mh           =  1.04997e-01 at=  4.24119e-03
+ic_pk_3mh           =  1.04997e-01 at=  5.50001e-03
+ic_pk_10mh          =  1.00589e-01 at=  5.50002e-03
+ic_rms_3mh          =  7.05050e-02 from=  4.00000e-03 to=  6.00000e-03
+ic_avg_3mh          =  5.32245e-02 from=  4.00000e-03 to=  6.00000e-03
+vce_end_on_1mh      =  1.62005e+00 from=  4.45000e-03 to=  4.49019e-03
+vce_end_on_3mh      =  1.62004e+00 from=  4.45000e-03 to=  4.49019e-03
+vce_end_on_10mh     =  1.07371e+00 from=  4.45000e-03 to=  4.49019e-03
+vc_pk_diode         =  4.55303e+00 at=  4.50026e-03
+vc_pk_nodiode       =  7.81301e+02 at=  4.50087e-03
+pq1_avg             =  9.61056e-02 from=  4.00000e-03 to=  6.00000e-03
+

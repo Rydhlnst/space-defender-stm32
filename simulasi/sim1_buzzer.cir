@@ -1,0 +1,50 @@
+* SIM1: driver buzzer pasif. PA6 (TIM3_CH1) PWM 1 kHz 50% -> R2 1k -> BC547B; R3 100k basis->GND
+* Buzzer magnetik 12x9.5 mm, 16 ohm (acuan: S&S SEA-1295Y-0320-16, rated 3 V, 50 mA, 2-5 V)
+* Induktansi kumparan TIDAK ada di datasheet -> disapu 1 mH / 3 mH / 10 mH.
+* Model: onsemi BC547B (Qbc547b), onsemi 1N4148WT. Rel buzzer = +3V3.
+.include models.lib
+VPWM pwm 0 PULSE(0 3.3 0 10n 10n 0.5m 1m)
+VBZ  vbz 0 3.3
+.subckt stage pwm vbz c lval=3m
+R2 pwm b 1k
+R3 b 0 100k
+Q1 c b 0 Qbc547b
+Lc vbz x {lval}
+Rc x c 16
+XD1 c vbz 1N4148WT
+.ends
+.subckt stage_nod pwm vbz c lval=3m
+R2 pwm b 1k
+R3 b 0 100k
+Q1 c b 0 Qbc547b
+Lc vbz x {lval}
+Rc x c 16
+Cp c 0 20p
+.ends
+X1 pwm vbz c1 stage lval=1m
+X2 pwm vbz c2 stage lval=3m
+X3 pwm vbz c3 stage lval=10m
+X4 pwm vbz c4 stage_nod lval=3m
+.tran 0.5u 6m
+.control
+run
+let ib1 = (v(pwm)-v(x1.b))/1k
+let ic1 = (v(x1.x)-v(c1))/16
+let ic2 = (v(x2.x)-v(c2))/16
+let ic3 = (v(x3.x)-v(c3))/16
+let ic4 = (v(x4.x)-v(c4))/16
+let p2 = v(c2)*ic2
+meas tran ib_on AVG ib1 from=4.1m to=4.4m
+meas tran ic_pk_1mH MAX ic1 from=4m to=6m
+meas tran ic_pk_3mH MAX ic2 from=4m to=6m
+meas tran ic_pk_10mH MAX ic3 from=4m to=6m
+meas tran ic_rms_3mH RMS ic2 from=4m to=6m
+meas tran ic_avg_3mH AVG ic2 from=4m to=6m
+meas tran vce_end_on_1mH AVG v(c1) from=4.45m to=4.49m
+meas tran vce_end_on_3mH AVG v(c2) from=4.45m to=4.49m
+meas tran vce_end_on_10mH AVG v(c3) from=4.45m to=4.49m
+meas tran vc_pk_diode MAX v(c2) from=4m to=6m
+meas tran vc_pk_nodiode MAX v(c4) from=4m to=6m
+meas tran pq1_avg AVG p2 from=4m to=6m
+.endc
+.end

@@ -1,0 +1,67 @@
+LULUS PA3 menerima 5 V dari level shifter adapter ESP, harus pin FT
+LULUS PA5 AF5 = SPI1_SCK
+LULUS PA7 AF5 = SPI1_MOSI
+LULUS PA11 AF10 = OTG_FS_DM
+LULUS PA12 AF10 = OTG_FS_DP
+LULUS PA2 AF7 = USART2_TX
+LULUS PA3 AF7 = USART2_RX
+LULUS PB1 AF2 = TIM3_CH4
+LULUS PA0 tidak memakai pin khusus board (bebas)
+LULUS PA1 tidak memakai pin khusus board (bebas)
+LULUS PB5 tidak memakai pin khusus board (bebas)
+LULUS PB6 tidak memakai pin khusus board (bebas)
+LULUS PB7 tidak memakai pin khusus board (bebas)
+LULUS PA5 tidak memakai pin khusus board (bebas)
+LULUS PA7 tidak memakai pin khusus board (bebas)
+LULUS PA4 tidak memakai pin khusus board (bebas)
+LULUS PA6 tidak memakai pin khusus board (bebas)
+LULUS PB0 tidak memakai pin khusus board (bebas)
+LULUS PA11 tidak memakai pin khusus board (bebas)
+LULUS PA12 tidak memakai pin khusus board (bebas)
+LULUS PA2 tidak memakai pin khusus board (bebas)
+LULUS PA3 tidak memakai pin khusus board (bebas)
+LULUS PB1 tidak memakai pin khusus board (bebas)
+LULUS PA0 tersedia di header BlackPill
+LULUS PA1 tersedia di header BlackPill
+LULUS PB5 tersedia di header BlackPill
+LULUS PB6 tersedia di header BlackPill
+LULUS PB7 tersedia di header BlackPill
+LULUS PA5 tersedia di header BlackPill
+LULUS PA7 tersedia di header BlackPill
+LULUS PA4 tersedia di header BlackPill
+LULUS PA6 tersedia di header BlackPill
+LULUS PB0 tersedia di header BlackPill
+LULUS PA11 tersedia di header BlackPill
+LULUS PA12 tersedia di header BlackPill
+LULUS PA2 tersedia di header BlackPill
+LULUS PA3 tersedia di header BlackPill
+LULUS PB1 tersedia di header BlackPill
+LULUS PA0 -> EXTI0
+LULUS EXTI0 tidak dipakai dua kali
+LULUS PA1 -> EXTI1
+LULUS EXTI1 tidak dipakai dua kali
+LULUS PB5 -> EXTI5
+LULUS EXTI5 tidak dipakai dua kali
+LULUS PB6 -> EXTI6
+LULUS EXTI6 tidak dipakai dua kali
+LULUS PB7 -> EXTI7
+LULUS EXTI7 tidak dipakai dua kali
+INFO  handler: PA0->EXTI0_IRQn, PA1->EXTI1_IRQn, PB5->EXTI9_5_IRQn, PB6->EXTI9_5_IRQn, PB7->EXTI9_5_IRQn
+LULUS PLL masukan = 1 MHz (batas 1-2 MHz)
+LULUS PLL VCO = 192 MHz (batas 100-432 MHz)
+LULUS Clock USB = 48 MHz, harus tepat 48 MHz
+LULUS HCLK = 96, APB1 = 48, APB2 = 96 MHz dalam batas F411 (flash 3 wait state, VOS scale 1)
+LULUS SPI1 awal BR=3: 6 MHz <= 10 MHz (batas tulis datasheet ILI9341)
+INFO  SPI1 cepat BR=1: 24 MHz, DI ATAS batas datasheet ILI9341 (10 MHz); uji di layar asli
+LULUS USART2 BRR = 0x1A1 (mantissa 26, fraction 1) -> 115107.9 bps, galat 0.080 %
+LULUS TIM2 PSC=95 ARR=999 -> 1 ms
+LULUS TIM3 250 Hz: PSC=95 ARR=3999 CCR4=2000 (duty 50 %) -> 250.00 Hz
+LULUS TIM3 500 Hz: PSC=95 ARR=1999 CCR4=1000 (duty 50 %) -> 500.00 Hz
+LULUS TIM3 880 Hz: PSC=95 ARR=1135 CCR4=568 (duty 50 %) -> 880.28 Hz
+LULUS TIM3 1250 Hz: PSC=95 ARR=799 CCR4=400 (duty 50 %) -> 1250.00 Hz
+LULUS Framebuffer penuh 153600 byte tidak muat di RAM 131072 byte, jadi dipakai buffer 128x64 16 warna (4 bit, 4 KB) yang diperbesar 2x
+INFO  layar penuh 320x240: 204.8 ms di 6 MHz, 51.2 ms di 24 MHz
+LULUS Area game 256x128: 21.8 ms di 24 MHz (< 33 ms, 30 FPS)
+INFO  di 6 MHz maksimal 19 dari 64 baris game per frame (80 % waktu), jadi kirim hanya baris yang berubah
+
+Ringkasan: 61 lulus, 0 gagal

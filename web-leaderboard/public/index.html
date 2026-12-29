@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papan Skor Space Defender</title>
+<meta name="description" content="Skor Space Defender, dikirim langsung dari konsol STM32 lewat Wi-Fi.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><path fill='%23070718' d='M0 0h8v8H0z'/><path fill='%23fff' d='M1 2h2v1h2v1h2v1H5v1H3v1H1V5h1V4H1z'/><path fill='%23ffe066' d='M1 4h1v1H1z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<style>
+:root{--dasar:#070718;--garis:#26264d;--teks:#fff;--redup:#a9abd0;--kuning:#ffe066;--toska:#3df0d0;--merah:#ff6b81;--piksel:Silkscreen,ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--dasar);color:var(--teks);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+.layar{position:relative;aspect-ratio:160/93;overflow:hidden}
+.layar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:71% 100%;image-rendering:pixelated}
+h1{position:relative;margin:0;padding:16px;font:700 clamp(28px,8vw,40px)/1 var(--piksel);text-shadow:3px 3px 0 var(--dasar)}
+main{padding:24px 16px 40px;max-width:720px}
+h2{margin:0;font:400 16px/1.5 var(--piksel);color:var(--redup)}
+.akhir{min-height:148px}
+.akhir strong{display:block;font:700 clamp(56px,16vw,88px)/1.1 var(--piksel);color:var(--kuning);font-variant-numeric:tabular-nums}
+.akhir p{margin:0;color:var(--redup)}
+table{width:100%;border-collapse:collapse;margin-top:32px;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding-bottom:8px;font:400 16px/1.5 var(--piksel);color:var(--redup)}
+th,td{padding:9px 8px;text-align:right;border-bottom:2px solid var(--garis);white-space:nowrap}
+th{font-weight:400;font-size:14px;color:var(--redup)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+td:first-child,td.skor{font:400 20px/1.4 var(--piksel)}
+td.skor{color:var(--teks)}
+tr.baru td{color:var(--kuning)}
+#status{margin:16px 0 0;font-size:14px;color:var(--toska)}
+#status.putus{color:var(--merah)}
+@media(max-width:479px){.lebar{display:none}}
+@media(min-width:900px){
+  body{display:grid;grid-template-columns:1fr 1fr}
+  .layar{aspect-ratio:auto;height:100vh;position:sticky;top:0}
+  h1{padding:40px;font-size:clamp(40px,5vw,80px)}
+  main{padding:32px 48px;align-self:center;width:100%}
+}
+@media(prefers-reduced-motion:no-preference){.kedip{animation:kedip .3s steps(2,jump-none) 5}@keyframes kedip{to{opacity:.2}}}
+</style>
+</head>
+<body>
+<header class="layar">
+  <img src="/layar.png" width="160" height="93" alt="">
+  <h1>Space<br>Defender</h1>
+</header>
+<main>
+  <section class="akhir" id="akhir" aria-live="polite"><h2>Mengambil skor</h2></section>
+  <table hidden>
+    <caption>10 skor tertinggi</caption>
+    <thead><tr><th scope="col">Peringkat</th><th scope="col">Skor</th><th scope="col">Musuh</th><th scope="col">Lama</th><th scope="col" class="lebar">Waktu main</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p id="status" role="status"></p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const angka = (n) => n.toLocaleString('id-ID');
+const lama = (d) => Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0');
+const waktu = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+let noAkhir = null;                 // null = belum pernah tampil, undefined = papan kosong
+
+function el(tag, teks, kelas) {
+  const e = document.createElement(tag);
+  if (teks != null) e.textContent = teks;
+  if (kelas) e.className = kelas;
+  return e;
+}
+
+function tampil({ top, last, total }) {
+  if (last?.no === noAkhir) return;
+  const pertama = noAkhir === null;
+  noAkhir = last?.no;
+  if (!last) {
+    $('#akhir').replaceChildren(el('h2', 'Belum ada permainan'), el('p', 'Skor muncul di sini beberapa detik setelah Game Over.'));
+    $('table').hidden = true;
+    return;
+  }
+  const skor = el('strong', angka(last.score), pertama ? '' : 'kedip');
+  $('#akhir').replaceChildren(
+    el('h2', 'Permainan terakhir'), skor,
+    el('p', `Peringkat ${angka(last.rank)} dari ${angka(total)} permainan, ${angka(last.kills)} musuh, ${lama(last.time_s)}`));
+  $('tbody').replaceChildren(...top.map((m, i) => {
+    const tr = el('tr', null, m.no === last.no ? 'baru' : '');
+    tr.append(el('td', i + 1), el('td', angka(m.score), 'skor'), el('td', angka(m.kills)), el('td', lama(m.time_s)),
+      el('td', waktu.format(new Date(m.created_at)), 'lebar'));
+    return tr;
+  }));
+  $('table').hidden = false;
+}
+
+async function ambil() {
+  if (!document.hidden) {
+    let putus = false;
+    try {
+      const r = await fetch('/api/scores', { signal: AbortSignal.timeout(8000) });
+      if (!r.ok) throw 0;
+      tampil(await r.json());
+    } catch { putus = true; }
+    const teks = putus ? 'Website tidak bisa mengambil skor. Mencoba lagi.' : 'Skor baru muncul sendiri di halaman ini.';
+    const s = $('#status');
+    if (s.textContent !== teks) s.textContent = teks;
+    s.classList.toggle('putus', putus);
+  }
+  setTimeout(ambil, 2000);
+}
+ambil();
+</script>
+</body>
+</html>

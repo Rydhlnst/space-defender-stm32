@@ -1,0 +1,7 @@
+{
+  "name": "space-defender-leaderboard",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test --env-file=.env.local test/api.test.js" },
+  "dependencies": { "@neondatabase/serverless": "^1.0.0" }
+}

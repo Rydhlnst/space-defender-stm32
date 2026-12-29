@@ -1,0 +1,9 @@
+* Model SPICE untuk simulasi Space Defender rev B.
+* Semua model berasal dari file resmi pabrikan (onsemi), di-include tanpa diubah,
+* kecuali BSS138 3-pin yang disalin ke bss138_ngspice.lib dengan TEMP diganti 27 (ngspice tidak mengenal TEMP).
+*   onsemi_BC547B.lib    https://www.onsemi.com/download/models/lib/BC547B.LIB
+*   onsemi_1N4148WT.lib  https://www.onsemi.com/download/models/lib/1N4148.LIB  (model 1N4148WT, die 1N4148)
+*   onsemi_BSS138.lib    https://www.onsemi.com/download/models/lib/BSS138.LIB
+.include onsemi_BC547B.lib
+.include onsemi_1N4148WT.lib
+.include bss138_ngspice.lib

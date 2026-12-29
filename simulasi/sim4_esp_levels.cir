@@ -1,0 +1,38 @@
+* SIM4: jalur UART STM32 <-> adapter ESP-01 (skematik ProtoSupplies: BSS138, 10k ke 5V sisi header, 10k ke 3,3V sisi ESP)
+* Model: onsemi BSS138 (3-pin, TEMP=27). 115200 bps -> 1 bit = 8,68 us.
+* STM32 PA2 dimodelkan push-pull 3,3 V dengan ~50 ohm (DS10314: VOH >= VDD-0,4 V pada 8 mA).
+* Kapasitansi: CIO STM32 5 pF (DS10314) + kabel jumper ~10 pF (ASUMSI); sisi ESP ~10 pF (ASUMSI).
+.include models.lib
+V5  v5 0 5
+V33 v33 0 3.3
+* --- arah STM32 PA2 (TX) -> header RX -> ESP RXD ---
+VTX tx 0 PULSE(0 3.3 2u 10n 10n 8.68u 17.36u)
+RTX tx hrx 50
+R5a hrx v5 10k
+Ch1 hrx 0 15p
+XM1 hrx v33 esprx BSS138_FAI
+R33a esprx v33 10k
+Ce1 esprx 0 10p
+* --- arah ESP TXD -> header TX -> STM32 PA3 (RX, pin FT) ---
+* ESP8266 output: VOH >= 0,8 VIO, VOL <= 0,1 VIO (datasheet ESP8266EX); dimodelkan 3,3 V / 0 V lewat 50 ohm (ASUMSI R)
+VESP esptx_s 0 PULSE(3.3 0 2u 10n 10n 8.68u 17.36u)
+RESP esptx_s esptx 50
+R33b esptx v33 10k
+Ce2 esptx 0 10p
+XM2 htx v33 esptx BSS138_FAI
+R5b htx v5 10k
+Ch2 htx 0 15p
+.tran 10n 60u
+.control
+run
+meas tran esp_rx_saat_pa2_high MIN v(esprx) from=5u to=10u
+meas tran esp_rx_saat_pa2_low MAX v(esprx) from=15u to=19u
+meas tran t_rise_esprx TRIG v(esprx) VAL=0.825 RISE=1 TARG v(esprx) VAL=2.475 RISE=1
+meas tran pa3_saat_esptx_low MAX v(htx) from=5u to=10u
+meas tran pa3_saat_esptx_high MIN v(htx) from=15u to=19u
+meas tran stm_rx_max  MAX v(htx) from=0 to=60u
+meas tran t_rise_htx TRIG v(htx) VAL=0.99 RISE=1 TARG v(htx) VAL=2.31 RISE=1
+let ipa2 = (v(tx)-v(hrx))/50
+meas tran i_pa2_saat_low MIN ipa2 from=15u to=19u
+.endc
+.end

@@ -1,0 +1,37 @@
+* SIM5: SCK SPI ke TFT ILI9341 lewat kabel jumper ~20 cm, 6 MHz dan 24 MHz, OSPEEDR=01 + 47 ohm
+* Asumsi sama dengan SIM3: Z0 150 ohm, TD 1 ns, beban 10 pF, dioda ESD tidak dimodelkan
+* Batas ILI9341: input -0,3 V .. VDDI+0,3 V (3,6 V); VIH 0,7*VDDI=2,31 V, VIL 0,3*VDDI=0,99 V
+*  Datasheet: SCL tinggi/rendah >= 40 ns dan siklus >= 100 ns. 24 MHz SENGAJA di atas batas itu.
+Vf6_25 sf6_25 0 PULSE(0 3.3 0 7.5n 7.5n 75.833n 166.667n)
+Rf6_25 sf6_25 af6_25 72
+Tf6_25 af6_25 0 bf6_25 0 Z0=150 TD=1n
+Cf6_25 bf6_25 0 10p
+Vf6_50 sf6_50 0 PULSE(0 3.3 0 7.5n 7.5n 75.833n 166.667n)
+Rf6_50 sf6_50 af6_50 97
+Tf6_50 af6_50 0 bf6_50 0 Z0=150 TD=1n
+Cf6_50 bf6_50 0 10p
+Vf24_25 sf24_25 0 PULSE(0 3.3 0 7.5n 7.5n 13.333n 41.667n)
+Rf24_25 sf24_25 af24_25 72
+Tf24_25 af24_25 0 bf24_25 0 Z0=150 TD=1n
+Cf24_25 bf24_25 0 10p
+Vf24_50 sf24_50 0 PULSE(0 3.3 0 7.5n 7.5n 13.333n 41.667n)
+Rf24_50 sf24_50 af24_50 97
+Tf24_50 af24_50 0 bf24_50 0 Z0=150 TD=1n
+Cf24_50 bf24_50 0 10p
+.tran 0.05n 1000n
+.control
+run
+meas tran vmax_f6_25 MAX v(bf6_25) from=400n to=1000n
+meas tran vmin_f6_25 MIN v(bf6_25) from=400n to=1000n
+meas tran high_f6_25 TRIG v(bf6_25) VAL=2.31 TD=475.00n RISE=1 TARG v(bf6_25) VAL=2.31 TD=475.00n FALL=1
+meas tran vmax_f6_50 MAX v(bf6_50) from=400n to=1000n
+meas tran vmin_f6_50 MIN v(bf6_50) from=400n to=1000n
+meas tran high_f6_50 TRIG v(bf6_50) VAL=2.31 TD=475.00n RISE=1 TARG v(bf6_50) VAL=2.31 TD=475.00n FALL=1
+meas tran vmax_f24_25 MAX v(bf24_25) from=400n to=1000n
+meas tran vmin_f24_25 MIN v(bf24_25) from=400n to=1000n
+meas tran high_f24_25 TRIG v(bf24_25) VAL=2.31 TD=118.75n RISE=1 TARG v(bf24_25) VAL=2.31 TD=118.75n FALL=1
+meas tran vmax_f24_50 MAX v(bf24_50) from=400n to=1000n
+meas tran vmin_f24_50 MIN v(bf24_50) from=400n to=1000n
+meas tran high_f24_50 TRIG v(bf24_50) VAL=2.31 TD=118.75n RISE=1 TARG v(bf24_50) VAL=2.31 TD=118.75n FALL=1
+.endc
+.end

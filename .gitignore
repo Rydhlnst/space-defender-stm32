@@ -1,0 +1,8 @@
+.pio/
+node_modules/
+.vercel/
+.env*
+config.h
+*.exe
+*.elf
+*.tmp
